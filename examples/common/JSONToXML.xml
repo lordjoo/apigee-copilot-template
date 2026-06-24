@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<JSONToXML name="J2X-1">
+  <DisplayName>J2X-1</DisplayName>
+  <OutputVariable>response</OutputVariable>
+  <Source>request</Source>
+</JSONToXML>

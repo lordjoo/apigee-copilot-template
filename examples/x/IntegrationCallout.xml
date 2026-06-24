@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<IntegrationCallout name="Integration-Callout-1">
+  <DisplayName>Integration-Callout-1</DisplayName>
+  <AsyncExecution>false</AsyncExecution>
+  <Request clearPayload="true">integrationRequest</Request>
+  <Response>integrationResponse</Response>
+</IntegrationCallout>

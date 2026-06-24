@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<MessageLogging name="ML-1">
+  <DisplayName>ML-1</DisplayName>
+  <BufferMessage>false</BufferMessage>
+  <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+  <NotificationIntervalInSec>0</NotificationIntervalInSec>
+</MessageLogging>

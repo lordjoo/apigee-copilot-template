@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Javascript name="JS-PrepareSubmitRequest" timeLimit="200">
+  <DisplayName>JS-PrepareSubmitRequest</DisplayName>
+  <Properties>
+    <Property name="requiredFields">title,description,submitterName,submitterEmail</Property>
+  </Properties>
+  <ResourceURL>jsc://prepare-submit-request.js</ResourceURL>
+</Javascript>

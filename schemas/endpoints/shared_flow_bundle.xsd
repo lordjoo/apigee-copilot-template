@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  SharedFlowBundle manifest (sharedflowbundle/<name>.xml). Apigee X / hybrid and Edge.
+  Lists the policies, shared flows and resources in a shared flow bundle.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0">
+  <xs:element name="SharedFlowBundle" type="sharedFlowBundleBean"/>
+  <xs:complexType name="sharedFlowBundleBean">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="Description" type="xs:string"/>
+      <xs:element name="DisplayName" type="xs:string"/>
+      <xs:element name="ConfigurationVersion" type="configurationVersion"/>
+      <xs:element name="CreatedAt" type="xs:string"/>
+      <xs:element name="CreatedBy" type="xs:string"/>
+      <xs:element name="LastModifiedAt" type="xs:string"/>
+      <xs:element name="LastModifiedBy" type="xs:string"/>
+      <xs:element name="ManifestVersion" type="xs:string"/>
+      <xs:element name="Policies" type="listBean"/>
+      <xs:element name="SharedFlows" type="listBean"/>
+      <xs:element name="Resources" type="listBean"/>
+      <xs:any namespace="##other" processContents="lax"/>
+    </xs:choice>
+    <xs:attribute name="name" type="xs:string"/>
+    <xs:attribute name="revision" type="xs:string"/>
+  </xs:complexType>
+  <xs:complexType name="configurationVersion">
+    <xs:sequence/>
+    <xs:attribute name="majorVersion" type="xs:int"/>
+    <xs:attribute name="minorVersion" type="xs:int"/>
+  </xs:complexType>
+  <xs:complexType name="listBean">
+    <xs:sequence>
+      <xs:any namespace="##any" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>

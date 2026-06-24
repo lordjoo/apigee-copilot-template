@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<LookupCache name="LC-1">
+  <DisplayName>LC-1</DisplayName>
+  <CacheKey>
+    <Prefix>myprefix</Prefix>
+    <KeyFragment ref="request.queryparam.id"/>
+  </CacheKey>
+  <CacheResource>myCache</CacheResource>
+  <Scope>Exclusive</Scope>
+  <AssignTo>cachedValue</AssignTo>
+</LookupCache>

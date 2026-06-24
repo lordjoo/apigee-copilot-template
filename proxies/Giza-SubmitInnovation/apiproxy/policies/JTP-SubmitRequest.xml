@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<JSONThreatProtection name="JTP-SubmitRequest">
+  <DisplayName>JTP-SubmitRequest</DisplayName>
+  <ArrayElementCount>50</ArrayElementCount>
+  <ContainerDepth>10</ContainerDepth>
+  <ObjectEntryCount>40</ObjectEntryCount>
+  <ObjectEntryNameLength>80</ObjectEntryNameLength>
+  <Source>request</Source>
+  <StringValueLength>4000</StringValueLength>
+</JSONThreatProtection>

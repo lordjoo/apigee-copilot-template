@@ -1,0 +1,554 @@
+{
+  "generatedFrom": "schemas/policy/**/*.xsd + schemas/endpoints/**/*.xsd",
+  "description": "Source of truth for which Apigee policies and proxy components exist. availability: 'common' = Apigee X & Edge, 'edge' = Apigee Edge only, 'x' = Apigee X / hybrid only. 'policies' are step policies; 'components' are proxy bundle elements (ProxyEndpoint, TargetEndpoint, SharedFlow, APIProxy, SharedFlowBundle). Validate XML against its 'schema' file. Do not use a root element that is not listed here — it does not exist.",
+  "counts": {
+    "total": 72,
+    "components": 5,
+    "common": 47,
+    "x": 19,
+    "edge": 6
+  },
+  "policies": [
+    {
+      "name": "AccessControl",
+      "rootElement": "AccessControl",
+      "availability": "common",
+      "schema": "policy/common/access_control.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "AccessEntity",
+      "rootElement": "AccessEntity",
+      "availability": "common",
+      "schema": "policy/common/access_entity.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "AssertCondition",
+      "rootElement": "AssertCondition",
+      "availability": "x",
+      "schema": "policy/x/assert_condition.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "AssignMessage",
+      "rootElement": "AssignMessage",
+      "availability": "common",
+      "schema": "policy/common/assign_message.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "BasicAuthentication",
+      "rootElement": "BasicAuthentication",
+      "availability": "common",
+      "schema": "policy/common/basic_authentication.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "ConcurrentRatelimit",
+      "rootElement": "ConcurrentRatelimit",
+      "availability": "edge",
+      "schema": "policy/edge/concurrent_ratelimit.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "CORS",
+      "rootElement": "CORS",
+      "availability": "x",
+      "schema": "policy/x/cors.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "DataCapture",
+      "rootElement": "DataCapture",
+      "availability": "x",
+      "schema": "policy/x/data_capture.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "DecodeJWS",
+      "rootElement": "DecodeJWS",
+      "availability": "common",
+      "schema": "policy/common/jwt.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "DecodeJWT",
+      "rootElement": "DecodeJWT",
+      "availability": "common",
+      "schema": "policy/common/jwt.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "DeleteOAuthV1Info",
+      "rootElement": "DeleteOAuthV1Info",
+      "availability": "edge",
+      "schema": "policy/edge/oauth_v1.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "DeleteOAuthV2Info",
+      "rootElement": "DeleteOAuthV2Info",
+      "availability": "common",
+      "schema": "policy/common/oauth_v2_verify_api_key.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "ExternalCallout",
+      "rootElement": "ExternalCallout",
+      "availability": "x",
+      "schema": "policy/x/external_callout.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "ExtractVariables",
+      "rootElement": "ExtractVariables",
+      "availability": "common",
+      "schema": "policy/common/extract_variables.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "FlowCallout",
+      "rootElement": "FlowCallout",
+      "availability": "common",
+      "schema": "policy/common/flow_callout.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "GenerateJWS",
+      "rootElement": "GenerateJWS",
+      "availability": "common",
+      "schema": "policy/common/jwt.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "GenerateJWT",
+      "rootElement": "GenerateJWT",
+      "availability": "common",
+      "schema": "policy/common/jwt.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "GenerateSAMLAssertion",
+      "rootElement": "GenerateSAMLAssertion",
+      "availability": "common",
+      "schema": "policy/common/saml.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "GetAPIProduct",
+      "rootElement": "GetAPIProduct",
+      "availability": "common",
+      "schema": "policy/common/oauth_v2_verify_api_key.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "GetOAuthV1Info",
+      "rootElement": "GetOAuthV1Info",
+      "availability": "edge",
+      "schema": "policy/edge/oauth_v1.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "GetOAuthV2Info",
+      "rootElement": "GetOAuthV2Info",
+      "availability": "common",
+      "schema": "policy/common/oauth_v2_verify_api_key.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "GraphQL",
+      "rootElement": "GraphQL",
+      "availability": "common",
+      "schema": "policy/common/graphql.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "HMAC",
+      "rootElement": "HMAC",
+      "availability": "common",
+      "schema": "policy/common/hmac.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "HTTPModifier",
+      "rootElement": "HTTPModifier",
+      "availability": "x",
+      "schema": "policy/x/http_modifier.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "IntegrationCallout",
+      "rootElement": "IntegrationCallout",
+      "availability": "x",
+      "schema": "policy/x/integration.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "InvalidateCache",
+      "rootElement": "InvalidateCache",
+      "availability": "common",
+      "schema": "policy/common/cache.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "JavaCallout",
+      "rootElement": "JavaCallout",
+      "availability": "common",
+      "schema": "policy/common/java_callout.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "Javascript",
+      "rootElement": "Javascript",
+      "availability": "common",
+      "schema": "policy/common/java_script.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "JSONThreatProtection",
+      "rootElement": "JSONThreatProtection",
+      "availability": "common",
+      "schema": "policy/common/json_threat_protection.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "JSONToXML",
+      "rootElement": "JSONToXML",
+      "availability": "common",
+      "schema": "policy/common/json_to_xml.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "KeyValueMapOperations",
+      "rootElement": "KeyValueMapOperations",
+      "availability": "common",
+      "schema": "policy/common/keyvaluemap-operations.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "Ldap",
+      "rootElement": "Ldap",
+      "availability": "edge",
+      "schema": "policy/edge/ldap.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "LLMTokenQuota",
+      "rootElement": "LLMTokenQuota",
+      "availability": "x",
+      "schema": "policy/x/llm_token_quota.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "LookupCache",
+      "rootElement": "LookupCache",
+      "availability": "common",
+      "schema": "policy/common/cache.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "MessageLogging",
+      "rootElement": "MessageLogging",
+      "availability": "common",
+      "schema": "policy/common/message_logging.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "MessageValidation",
+      "rootElement": "MessageValidation",
+      "availability": "common",
+      "schema": "policy/common/message_validation.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "MonetizationLimitsCheck",
+      "rootElement": "MonetizationLimitsCheck",
+      "availability": "common",
+      "schema": "policy/common/monetization_limits_check.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "OASValidation",
+      "rootElement": "OASValidation",
+      "availability": "common",
+      "schema": "policy/common/oas_validation.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "OAuthV1",
+      "rootElement": "OAuthV1",
+      "availability": "edge",
+      "schema": "policy/edge/oauth_v1.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "OAuthV2",
+      "rootElement": "OAuthV2",
+      "availability": "common",
+      "schema": "policy/common/oauth_v2_verify_api_key.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "ParseDialogflowRequest",
+      "rootElement": "ParseDialogflowRequest",
+      "availability": "x",
+      "schema": "policy/x/dialogflow.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "ParsePayload",
+      "rootElement": "ParsePayload",
+      "availability": "x",
+      "schema": "policy/x/parse_payload.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "PopulateCache",
+      "rootElement": "PopulateCache",
+      "availability": "common",
+      "schema": "policy/common/cache.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "PublishMessage",
+      "rootElement": "PublishMessage",
+      "availability": "x",
+      "schema": "policy/x/publish_message.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "Quota",
+      "rootElement": "Quota",
+      "availability": "common",
+      "schema": "policy/common/quota_spike_ratelimit.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "RaiseAlert",
+      "rootElement": "RaiseAlert",
+      "availability": "common",
+      "schema": "policy/common/message_logging.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "RaiseFault",
+      "rootElement": "RaiseFault",
+      "availability": "common",
+      "schema": "policy/common/raise_fault.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "ReadPropertySet",
+      "rootElement": "ReadPropertySet",
+      "availability": "x",
+      "schema": "policy/x/read_property_set.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "RegularExpressionProtection",
+      "rootElement": "RegularExpressionProtection",
+      "availability": "common",
+      "schema": "policy/common/regular_expression_protection.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "ResetQuota",
+      "rootElement": "ResetQuota",
+      "availability": "common",
+      "schema": "policy/common/quota_spike_ratelimit.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "ResponseCache",
+      "rootElement": "ResponseCache",
+      "availability": "common",
+      "schema": "policy/common/cache.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "RevokeOAuthV2",
+      "rootElement": "RevokeOAuthV2",
+      "availability": "common",
+      "schema": "policy/common/revoke_oauth_v2.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "SanitizeModelResponse",
+      "rootElement": "SanitizeModelResponse",
+      "availability": "x",
+      "schema": "policy/x/model_armor.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "SanitizeUserPrompt",
+      "rootElement": "SanitizeUserPrompt",
+      "availability": "x",
+      "schema": "policy/x/model_armor.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "Script",
+      "rootElement": "Script",
+      "availability": "common",
+      "schema": "policy/common/script.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "SemanticCacheLookup",
+      "rootElement": "SemanticCacheLookup",
+      "availability": "x",
+      "schema": "policy/x/semantic_cache.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "SemanticCachePopulate",
+      "rootElement": "SemanticCachePopulate",
+      "availability": "x",
+      "schema": "policy/x/semantic_cache.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "ServiceCallout",
+      "rootElement": "ServiceCallout",
+      "availability": "common",
+      "schema": "policy/common/service_callout.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "SetDialogflowResponse",
+      "rootElement": "SetDialogflowResponse",
+      "availability": "x",
+      "schema": "policy/x/dialogflow.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "SetIntegrationRequest",
+      "rootElement": "SetIntegrationRequest",
+      "availability": "x",
+      "schema": "policy/x/integration.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "SetOAuthV2Info",
+      "rootElement": "SetOAuthV2Info",
+      "availability": "common",
+      "schema": "policy/common/oauth_v2_verify_api_key.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "SpikeArrest",
+      "rootElement": "SpikeArrest",
+      "availability": "common",
+      "schema": "policy/common/quota_spike_ratelimit.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "StatisticsCollector",
+      "rootElement": "StatisticsCollector",
+      "availability": "edge",
+      "schema": "policy/edge/statistics_collector.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "TraceCapture",
+      "rootElement": "TraceCapture",
+      "availability": "x",
+      "schema": "policy/x/trace_capture.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "ValidateSAMLAssertion",
+      "rootElement": "ValidateSAMLAssertion",
+      "availability": "common",
+      "schema": "policy/common/saml.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "VerifyAPIKey",
+      "rootElement": "VerifyAPIKey",
+      "availability": "common",
+      "schema": "policy/common/oauth_v2_verify_api_key.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "VerifyIAM",
+      "rootElement": "VerifyIAM",
+      "availability": "x",
+      "schema": "policy/x/verify_iam.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "VerifyJWS",
+      "rootElement": "VerifyJWS",
+      "availability": "common",
+      "schema": "policy/common/jwt.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "VerifyJWT",
+      "rootElement": "VerifyJWT",
+      "availability": "common",
+      "schema": "policy/common/jwt.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "XMLThreatProtection",
+      "rootElement": "XMLThreatProtection",
+      "availability": "common",
+      "schema": "policy/common/xml_threat_protection.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "XMLToJSON",
+      "rootElement": "XMLToJSON",
+      "availability": "common",
+      "schema": "policy/common/xml_to_json.xsd",
+      "kind": "policy"
+    },
+    {
+      "name": "XSL",
+      "rootElement": "XSL",
+      "availability": "common",
+      "schema": "policy/common/xsl.xsd",
+      "kind": "policy"
+    }
+  ],
+  "components": [
+    {
+      "name": "APIProxy",
+      "rootElement": "APIProxy",
+      "availability": "common",
+      "schema": "endpoints/apiproxy.xsd",
+      "kind": "component"
+    },
+    {
+      "name": "ProxyEndpoint",
+      "rootElement": "ProxyEndpoint",
+      "availability": "common",
+      "schema": "endpoints/proxy_endpoint.xsd",
+      "kind": "component"
+    },
+    {
+      "name": "SharedFlow",
+      "rootElement": "SharedFlow",
+      "availability": "common",
+      "schema": "endpoints/shared_flow.xsd",
+      "kind": "component"
+    },
+    {
+      "name": "SharedFlowBundle",
+      "rootElement": "SharedFlowBundle",
+      "availability": "common",
+      "schema": "endpoints/shared_flow_bundle.xsd",
+      "kind": "component"
+    },
+    {
+      "name": "TargetEndpoint",
+      "rootElement": "TargetEndpoint",
+      "availability": "common",
+      "schema": "endpoints/target_endpoint.xsd",
+      "kind": "component"
+    }
+  ]
+}

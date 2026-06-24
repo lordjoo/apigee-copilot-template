@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<GraphQL name="GraphQL-1">
+  <DisplayName>GraphQL-1</DisplayName>
+  <Source>request</Source>
+  <OperationType>query</OperationType>
+  <MaxDepth>10</MaxDepth>
+  <MaxCount>10</MaxCount>
+  <Action>parse</Action>
+  <ResourceURL>graphql://schema.graphql</ResourceURL>
+</GraphQL>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<APIProxy revision="1" name="Giza-SubmitInnovation">
+  <DisplayName>Giza-SubmitInnovation</DisplayName>
+  <Description>OAuth-protected innovation submission proxy for SharePoint forms.</Description>
+  <ConfigurationVersion majorVersion="4" minorVersion="0"/>
+  <Policies>
+    <Policy>AM-SetSharePointPath</Policy>
+    <Policy>J2X-SubmitRequest</Policy>
+    <Policy>JS-FormatSubmitResponse</Policy>
+    <Policy>JS-PrepareSubmitRequest</Policy>
+    <Policy>JS-SetFaultResponse</Policy>
+    <Policy>JTP-SubmitRequest</Policy>
+    <Policy>KVM-GetFormId</Policy>
+    <Policy>OA-GenerateAccessToken</Policy>
+    <Policy>OA-VerifyAccessToken</Policy>
+    <Policy>RF-UnsupportedOperation</Policy>
+    <Policy>RF-ValidationFailed</Policy>
+  </Policies>
+  <ProxyEndpoints>
+    <ProxyEndpoint>default</ProxyEndpoint>
+  </ProxyEndpoints>
+  <TargetEndpoints>
+    <TargetEndpoint>sharepoint</TargetEndpoint>
+  </TargetEndpoints>
+  <Resources>
+    <Resource>jsc://format-fault-response.js</Resource>
+    <Resource>jsc://format-submit-response.js</Resource>
+    <Resource>jsc://prepare-submit-request.js</Resource>
+  </Resources>
+</APIProxy>

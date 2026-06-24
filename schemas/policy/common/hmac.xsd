@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  HMAC policy. Available in both Apigee X / hybrid and Apigee Edge.
+  Computes an HMAC and can optionally verify it against an expected value.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0">
+  <xs:element name="HMAC" type="hmacBean"/>
+  <xs:element name="stepDefinitionBean" type="stepDefinitionBean"/>
+  <xs:complexType name="hmacBean">
+    <xs:complexContent>
+      <xs:extension base="stepDefinitionBean">
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+          <xs:element name="Algorithm" type="xs:string" minOccurs="0"/>
+          <xs:element name="SecretKey" type="encodedValueBean" minOccurs="0"/>
+          <xs:element name="Message" type="xs:string" minOccurs="0"/>
+          <xs:element name="VerificationValue" type="encodedValueBean" minOccurs="0"/>
+          <xs:element name="Output" type="encodedValueBean" minOccurs="0"/>
+          <xs:element name="IgnoreUnresolvedVariables" type="xs:string" minOccurs="0"/>
+        </xs:choice>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="encodedValueBean">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="ref" type="xs:string"/>
+        <xs:attribute name="encoding" type="xs:string"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="stepDefinitionBean" abstract="true">
+    <xs:complexContent>
+      <xs:extension base="leafBean">
+        <xs:sequence>
+          <xs:element name="DisplayName" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+        <xs:attribute name="name" type="xs:string" use="required"/>
+        <xs:attribute name="async" type="xs:string"/>
+        <xs:attribute name="continueOnError" type="xs:string"/>
+        <xs:attribute name="enabled" type="xs:string"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="leafBean" abstract="true"/>
+</xs:schema>

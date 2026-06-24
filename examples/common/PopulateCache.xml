@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PopulateCache name="PC-1">
+  <DisplayName>PC-1</DisplayName>
+  <CacheKey>
+    <KeyFragment ref="request.queryparam.id"/>
+  </CacheKey>
+  <Scope>Exclusive</Scope>
+  <ExpirySettings>
+    <TimeoutInSec>300</TimeoutInSec>
+  </ExpirySettings>
+  <Source>response.content</Source>
+</PopulateCache>

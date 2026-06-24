@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<JavaCallout name="JC-1">
+  <DisplayName>JC-1</DisplayName>
+  <ClassName>com.example.MyCallout</ClassName>
+  <ResourceURL>java://my-callout.jar</ResourceURL>
+</JavaCallout>

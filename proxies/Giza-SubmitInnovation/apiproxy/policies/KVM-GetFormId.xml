@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<KeyValueMapOperations name="KVM-GetFormId" mapIdentifier="Giza-SubmitInnovation">
+  <DisplayName>KVM-GetFormId</DisplayName>
+  <ExclusiveCache>false</ExclusiveCache>
+  <Get assignTo="submit.form_id" index="1">
+    <Key>
+      <Parameter>form_id</Parameter>
+    </Key>
+  </Get>
+  <Scope>environment</Scope>
+</KeyValueMapOperations>

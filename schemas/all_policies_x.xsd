@@ -1,0 +1,60 @@
+<!--
+  ~ Copyright (c) 2015, Apigee Corporation.  All rights reserved.
+  ~ Apigee(TM) and the Apigee logo are trademarks or
+  ~ registered trademarks of Apigee Corp. or its subsidiaries.  All other
+  ~ trademarks are the property of their respective owners.
+  -->
+
+<!--
+  Apigee X / hybrid policy catalog: common (both products) + X-only policies.
+  Excludes Apigee Edge-only policies under policy/edge/. See POLICIES.md for the matrix.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <!-- common: available in both Apigee Edge and Apigee X / hybrid -->
+    <xs:include schemaLocation="policy/common/access_control.xsd"/>
+    <xs:include schemaLocation="policy/common/access_entity.xsd"/>
+    <xs:include schemaLocation="policy/common/assign_message.xsd"/>
+    <xs:include schemaLocation="policy/common/basic_authentication.xsd"/>
+    <xs:include schemaLocation="policy/common/cache.xsd"/>
+    <xs:include schemaLocation="policy/common/extract_variables.xsd"/>
+    <xs:include schemaLocation="policy/common/flow_callout.xsd"/>
+    <xs:include schemaLocation="policy/common/graphql.xsd"/>
+    <xs:include schemaLocation="policy/common/hmac.xsd"/>
+    <xs:include schemaLocation="policy/common/java_callout.xsd"/>
+    <xs:include schemaLocation="policy/common/java_script.xsd"/>
+    <xs:include schemaLocation="policy/common/json_threat_protection.xsd"/>
+    <xs:include schemaLocation="policy/common/json_to_xml.xsd"/>
+    <xs:include schemaLocation="policy/common/jwt.xsd"/>
+    <xs:include schemaLocation="policy/common/keyvaluemap-operations.xsd"/>
+    <xs:include schemaLocation="policy/common/message_logging.xsd"/>
+    <xs:include schemaLocation="policy/common/message_validation.xsd"/>
+    <xs:include schemaLocation="policy/common/monetization_limits_check.xsd"/>
+    <xs:include schemaLocation="policy/common/oas_validation.xsd"/>
+    <xs:include schemaLocation="policy/common/oauth_v2_verify_api_key.xsd"/>
+    <xs:include schemaLocation="policy/common/quota_spike_ratelimit.xsd"/>
+    <xs:include schemaLocation="policy/common/raise_fault.xsd"/>
+    <xs:include schemaLocation="policy/common/regular_expression_protection.xsd"/>
+    <xs:include schemaLocation="policy/common/revoke_oauth_v2.xsd"/>
+    <xs:include schemaLocation="policy/common/saml.xsd"/>
+    <xs:include schemaLocation="policy/common/script.xsd"/>
+    <xs:include schemaLocation="policy/common/service_callout.xsd"/>
+    <xs:include schemaLocation="policy/common/xml_threat_protection.xsd"/>
+    <xs:include schemaLocation="policy/common/xml_to_json.xsd"/>
+    <xs:include schemaLocation="policy/common/xsl.xsd"/>
+    <!-- x: Apigee X / hybrid only -->
+    <xs:include schemaLocation="policy/x/assert_condition.xsd"/>
+    <xs:include schemaLocation="policy/x/cors.xsd"/>
+    <xs:include schemaLocation="policy/x/data_capture.xsd"/>
+    <xs:include schemaLocation="policy/x/dialogflow.xsd"/>
+    <xs:include schemaLocation="policy/x/external_callout.xsd"/>
+    <xs:include schemaLocation="policy/x/http_modifier.xsd"/>
+    <xs:include schemaLocation="policy/x/integration.xsd"/>
+    <xs:include schemaLocation="policy/x/llm_token_quota.xsd"/>
+    <xs:include schemaLocation="policy/x/model_armor.xsd"/>
+    <xs:include schemaLocation="policy/x/parse_payload.xsd"/>
+    <xs:include schemaLocation="policy/x/publish_message.xsd"/>
+    <xs:include schemaLocation="policy/x/read_property_set.xsd"/>
+    <xs:include schemaLocation="policy/x/semantic_cache.xsd"/>
+    <xs:include schemaLocation="policy/x/trace_capture.xsd"/>
+    <xs:include schemaLocation="policy/x/verify_iam.xsd"/>
+</xs:schema>

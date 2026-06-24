@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DataCapture name="Data-Capture-1">
+  <DisplayName>Data-Capture-1</DisplayName>
+  <Capture>
+    <DataCollector>dc_response_time</DataCollector>
+    <Collect ref="target.received.end.timestamp"/>
+  </Capture>
+</DataCapture>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<MonetizationLimitsCheck name="Monetization-Limits-Check-1">
+  <DisplayName>Monetization-Limits-Check-1</DisplayName>
+  <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+  <FaultResponse>
+    <Set>
+      <Payload contentType="application/json">{"error":"limit exceeded"}</Payload>
+      <StatusCode>403</StatusCode>
+    </Set>
+  </FaultResponse>
+</MonetizationLimitsCheck>

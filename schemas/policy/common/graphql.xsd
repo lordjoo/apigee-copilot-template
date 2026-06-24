@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  GraphQL policy. Available in both Apigee X / hybrid and Apigee Edge.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0">
+  <xs:element name="GraphQL" type="graphQLBean"/>
+  <xs:element name="stepDefinitionBean" type="stepDefinitionBean"/>
+  <xs:complexType name="graphQLBean">
+    <xs:complexContent>
+      <xs:extension base="stepDefinitionBean">
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+          <xs:element name="Source" type="xs:string" minOccurs="0"/>
+          <xs:element name="OperationType" type="xs:string" minOccurs="0"/>
+          <xs:element name="MaxDepth" type="xs:string" minOccurs="0"/>
+          <xs:element name="MaxCount" type="xs:string" minOccurs="0"/>
+          <xs:element name="MaxPayloadSizeInBytes" type="xs:string" minOccurs="0"/>
+          <xs:element name="Action" type="xs:string" minOccurs="0"/>
+          <xs:element name="ResourceURL" type="xs:string" minOccurs="0"/>
+        </xs:choice>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="stepDefinitionBean" abstract="true">
+    <xs:complexContent>
+      <xs:extension base="leafBean">
+        <xs:sequence>
+          <xs:element name="DisplayName" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+        <xs:attribute name="name" type="xs:string" use="required"/>
+        <xs:attribute name="async" type="xs:string"/>
+        <xs:attribute name="continueOnError" type="xs:string"/>
+        <xs:attribute name="enabled" type="xs:string"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="leafBean" abstract="true"/>
+</xs:schema>

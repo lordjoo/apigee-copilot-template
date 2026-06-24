@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<SanitizeUserPrompt name="Sanitize-User-Prompt-1">
+  <DisplayName>Sanitize-User-Prompt-1</DisplayName>
+  <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+  <ModelArmor>
+    <TemplateName>projects/my-project/locations/us-central1/templates/my-template</TemplateName>
+  </ModelArmor>
+  <UserPromptSource>{jsonPath('$.contents[-1].parts[-1].text',request.content,true)}</UserPromptSource>
+</SanitizeUserPrompt>

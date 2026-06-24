@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<JSONToXML name="J2X-SubmitRequest">
+  <DisplayName>J2X-SubmitRequest</DisplayName>
+  <Options>
+    <InvalidCharsReplacement>_</InvalidCharsReplacement>
+    <ObjectRootElementName>InnovationSubmission</ObjectRootElementName>
+  </Options>
+  <OutputVariable>request</OutputVariable>
+  <Source>request</Source>
+</JSONToXML>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<HMAC name="HMAC-1">
+  <DisplayName>HMAC-1</DisplayName>
+  <Algorithm>SHA256</Algorithm>
+  <SecretKey ref="private.secretkey" encoding="base16"/>
+  <Message>{request.content}</Message>
+  <VerificationValue ref="request.header.signature" encoding="base16"/>
+  <Output encoding="base64">calculated_hmac</Output>
+  <IgnoreUnresolvedVariables>false</IgnoreUnresolvedVariables>
+</HMAC>

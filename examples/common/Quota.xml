@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Quota name="Quota-1" type="calendar">
+  <DisplayName>Quota-1</DisplayName>
+  <Identifier ref="client_id"/>
+  <Allow count="10000"/>
+  <Interval>1</Interval>
+  <DataStoreFailureModeOpen>false</DataStoreFailureModeOpen>
+  <Distributed>true</Distributed>
+  <PreciseAtSecondsLevel>false</PreciseAtSecondsLevel>
+  <StartTime>2023-01-01 00:00:00</StartTime>
+  <Synchronous>true</Synchronous>
+  <TimeUnit>month</TimeUnit>
+</Quota>

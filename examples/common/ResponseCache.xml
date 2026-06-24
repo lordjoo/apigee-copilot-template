@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ResponseCache name="RC-1">
+  <DisplayName>RC-1</DisplayName>
+  <CacheKey>
+    <KeyFragment ref="request.uri"/>
+  </CacheKey>
+  <Scope>Exclusive</Scope>
+  <ExpirySettings>
+    <TimeoutInSec>300</TimeoutInSec>
+  </ExpirySettings>
+</ResponseCache>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  Application Integration policies: SetIntegrationRequest and IntegrationCallout.
+  Apigee X / hybrid only. SetIntegrationRequest builds the request object that
+  IntegrationCallout (or an Integration endpoint) then executes.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0">
+  <xs:element name="SetIntegrationRequest" type="setIntegrationRequestBean"/>
+  <xs:element name="IntegrationCallout" type="integrationCalloutBean"/>
+  <xs:element name="stepDefinitionBean" type="stepDefinitionBean"/>
+  <xs:complexType name="setIntegrationRequestBean">
+    <xs:complexContent>
+      <xs:extension base="stepDefinitionBean">
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+          <xs:element name="ProjectId" type="refValueBean"/>
+          <xs:element name="IntegrationName" type="refValueBean"/>
+          <xs:element name="IntegrationRegion" type="refValueBean"/>
+          <xs:element name="ApiTrigger" type="refValueBean"/>
+          <xs:element name="ScheduleTime" type="xs:string"/>
+          <xs:element name="Parameters" type="parametersBean"/>
+        </xs:choice>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="integrationCalloutBean">
+    <xs:complexContent>
+      <xs:extension base="stepDefinitionBean">
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+          <xs:element name="AsyncExecution" type="xs:string"/>
+          <xs:element name="Request" type="requestBean"/>
+          <xs:element name="Response" type="xs:string"/>
+        </xs:choice>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="requestBean">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="clearPayload" type="xs:string"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="parametersBean">
+    <xs:sequence>
+      <xs:element name="Parameter" type="parameterEntry" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="parameterEntry">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="name" type="xs:string" use="required"/>
+        <xs:attribute name="type" type="xs:string"/>
+        <xs:attribute name="ref" type="xs:string"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="refValueBean">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="ref" type="xs:string"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="stepDefinitionBean" abstract="true">
+    <xs:complexContent>
+      <xs:extension base="leafBean">
+        <xs:sequence>
+          <xs:element name="DisplayName" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+        <xs:attribute name="name" type="xs:string" use="required"/>
+        <xs:attribute name="async" type="xs:string"/>
+        <xs:attribute name="continueOnError" type="xs:string"/>
+        <xs:attribute name="enabled" type="xs:string"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="leafBean" abstract="true"/>
+</xs:schema>

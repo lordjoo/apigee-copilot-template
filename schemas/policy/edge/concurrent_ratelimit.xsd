@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  ConcurrentRatelimit policy.
+  Apigee Edge only (Private Cloud / on-premises). Not available in Apigee X or hybrid.
+  Extracted from quota_spike_ratelimit.xsd as part of the X/Edge split.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0">
+  <xs:element name="AllowConnections" type="connectionsAllowedLimit"/>
+  <xs:element name="ConcurrentRatelimit" type="concurrentRatelimitBean"/>
+  <xs:element name="stepDefinitionBean" type="stepDefinitionBean"/>
+  <xs:complexType name="stepDefinitionBean" abstract="true">
+    <xs:complexContent>
+      <xs:extension base="leafBean">
+        <xs:sequence>
+          <xs:element name="DisplayName" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+        <xs:attribute name="name" type="xs:string" use="required"/>
+        <xs:attribute name="async" type="xs:string"/>
+        <xs:attribute name="continueOnError" type="xs:string"/>
+        <xs:attribute name="enabled" type="xs:string"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="leafBean" abstract="true"/>
+  <xs:complexType name="concurrentRatelimitBean">
+    <xs:complexContent>
+      <xs:extension base="stepDefinitionBean">
+        <xs:sequence>
+          <xs:element ref="AllowConnections"/>
+          <xs:element name="Distributed" type="xs:boolean"/>
+          <xs:element name="TargetIdentifier" type="targetIdentifier"/>
+          <xs:element name="StrictOnTtl" type="xs:boolean"/>
+          <xs:element name="Synchronous" type="xs:boolean"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="connectionsAllowedLimit">
+    <xs:sequence/>
+    <xs:attribute name="count" type="xs:long" use="required"/>
+    <xs:attribute name="ttl" type="xs:int" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="targetIdentifier">
+    <xs:sequence/>
+    <xs:attribute name="name" type="xs:string"/>
+    <xs:attribute name="ref" type="xs:string"/>
+  </xs:complexType>
+</xs:schema>

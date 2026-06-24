@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Javascript name="JS-FormatSubmitResponse" timeLimit="200">
+  <DisplayName>JS-FormatSubmitResponse</DisplayName>
+  <ResourceURL>jsc://format-submit-response.js</ResourceURL>
+</Javascript>

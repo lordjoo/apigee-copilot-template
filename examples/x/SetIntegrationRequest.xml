@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<SetIntegrationRequest name="Set-Integration-Request-1">
+  <DisplayName>Set-Integration-Request-1</DisplayName>
+  <ProjectId>my-project</ProjectId>
+  <IntegrationName>my-integration</IntegrationName>
+  <IntegrationRegion>us-central1</IntegrationRegion>
+  <ApiTrigger>api_trigger/my-trigger</ApiTrigger>
+  <Parameters>
+    <Parameter name="orderId" type="STRING_VALUE" ref="request.queryparam.orderId"/>
+  </Parameters>
+</SetIntegrationRequest>

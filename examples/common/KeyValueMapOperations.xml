@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<KeyValueMapOperations name="KVM-1" mapIdentifier="myMap">
+  <DisplayName>KVM-1</DisplayName>
+  <ExclusiveCache>false</ExclusiveCache>
+  <Get assignTo="myvar" index="1">
+    <Key>
+      <Parameter>key1</Parameter>
+    </Key>
+  </Get>
+  <Scope>environment</Scope>
+</KeyValueMapOperations>

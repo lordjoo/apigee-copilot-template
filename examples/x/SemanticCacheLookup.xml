@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<SemanticCacheLookup name="Semantic-Cache-Lookup-1">
+  <DisplayName>Semantic-Cache-Lookup-1</DisplayName>
+  <Embeddings>
+    <VertexAI>
+      <URL>https://us-central1-aiplatform.googleapis.com/v1/projects/PID/locations/us-central1/publishers/google/models/text-embedding-004:predict</URL>
+    </VertexAI>
+  </Embeddings>
+  <SimilaritySearch>
+    <VertexAI>
+      <URL>https://ENDPOINT/v1/projects/PID/locations/us-central1/indexEndpoints/IEID:findNeighbors</URL>
+      <DeployedIndexID>my-deployed-index</DeployedIndexID>
+      <Threshold>0.9</Threshold>
+    </VertexAI>
+  </SimilaritySearch>
+</SemanticCacheLookup>

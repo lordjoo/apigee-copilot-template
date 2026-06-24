@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ExtractVariables name="EV-1">
+  <DisplayName>EV-1</DisplayName>
+  <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+  <Source>request</Source>
+  <VariablePrefix>apigee</VariablePrefix>
+</ExtractVariables>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<SemanticCachePopulate name="Semantic-Cache-Populate-1">
+  <DisplayName>Semantic-Cache-Populate-1</DisplayName>
+  <Embeddings>
+    <VertexAI>
+      <URL>https://us-central1-aiplatform.googleapis.com/v1/projects/PID/locations/us-central1/publishers/google/models/text-embedding-004:predict</URL>
+    </VertexAI>
+  </Embeddings>
+  <TTLInSeconds>3600</TTLInSeconds>
+</SemanticCachePopulate>

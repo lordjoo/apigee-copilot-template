@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RevokeOAuthV2 name="Revoke-OAuth-v2-1">
+  <DisplayName>Revoke-OAuth-v2-1</DisplayName>
+  <AppId ref="request.queryparam.app_id"/>
+  <Cascade>true</Cascade>
+</RevokeOAuthV2>

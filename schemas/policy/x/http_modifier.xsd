@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  HTTPModifier policy. Apigee X / hybrid only.
+  Lightweight alternative to AssignMessage for modifying headers, query params,
+  form params, verb, path and payload. (Apigee Edge uses AssignMessage instead.)
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0">
+  <xs:element name="HTTPModifier" type="httpModifierBean"/>
+  <xs:element name="stepDefinitionBean" type="stepDefinitionBean"/>
+  <xs:complexType name="httpModifierBean">
+    <xs:complexContent>
+      <xs:extension base="stepDefinitionBean">
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+          <xs:element name="Copy" type="copyAction"/>
+          <xs:element name="Remove" type="removeAction"/>
+          <xs:element name="Add" type="addAction"/>
+          <xs:element name="Set" type="setAction"/>
+          <xs:element name="IgnoreUnresolvedVariables" type="xs:string"/>
+          <xs:element name="AssignTo" type="assignTo"/>
+        </xs:choice>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="copyAction">
+    <xs:sequence>
+      <xs:element name="Headers" type="nameHeaders" minOccurs="0"/>
+      <xs:element name="QueryParams" type="nameQueryParams" minOccurs="0"/>
+      <xs:element name="FormParams" type="nameFormParams" minOccurs="0"/>
+      <xs:element name="Path" type="xs:string" minOccurs="0"/>
+      <xs:element name="Verb" type="xs:string" minOccurs="0"/>
+      <xs:element name="Version" type="xs:string" minOccurs="0"/>
+      <xs:element name="StatusCode" type="xs:string" minOccurs="0"/>
+      <xs:element name="ReasonPhrase" type="xs:string" minOccurs="0"/>
+      <xs:element name="Payload" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="source" type="xs:string"/>
+  </xs:complexType>
+  <xs:complexType name="removeAction">
+    <xs:sequence>
+      <xs:element name="Headers" type="nameHeaders" minOccurs="0"/>
+      <xs:element name="QueryParams" type="nameQueryParams" minOccurs="0"/>
+      <xs:element name="FormParams" type="nameFormParams" minOccurs="0"/>
+      <xs:element name="Payload" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="addAction">
+    <xs:sequence>
+      <xs:element name="Headers" type="nameValueHeaders" minOccurs="0"/>
+      <xs:element name="QueryParams" type="nameValueQueryParams" minOccurs="0"/>
+      <xs:element name="FormParams" type="nameValueFormParams" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="setAction">
+    <xs:sequence>
+      <xs:element name="Headers" type="nameValueHeaders" minOccurs="0"/>
+      <xs:element name="QueryParams" type="nameValueQueryParams" minOccurs="0"/>
+      <xs:element name="FormParams" type="nameValueFormParams" minOccurs="0"/>
+      <xs:element name="Payload" type="payload" minOccurs="0"/>
+      <xs:element name="Verb" type="xs:string" minOccurs="0"/>
+      <xs:element name="Path" type="xs:string" minOccurs="0"/>
+      <xs:element name="StatusCode" type="xs:string" minOccurs="0"/>
+      <xs:element name="ReasonPhrase" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="nameHeaders">
+    <xs:sequence>
+      <xs:element name="Header" type="nameEntry" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="nameQueryParams">
+    <xs:sequence>
+      <xs:element name="QueryParam" type="nameEntry" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="nameFormParams">
+    <xs:sequence>
+      <xs:element name="FormParam" type="nameEntry" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="nameValueHeaders">
+    <xs:sequence>
+      <xs:element name="Header" type="nameValueEntry" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="nameValueQueryParams">
+    <xs:sequence>
+      <xs:element name="QueryParam" type="nameValueEntry" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="nameValueFormParams">
+    <xs:sequence>
+      <xs:element name="FormParam" type="nameValueEntry" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="nameEntry">
+    <xs:sequence/>
+    <xs:attribute name="name" type="xs:string" use="required"/>
+  </xs:complexType>
+  <xs:complexType name="nameValueEntry">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="name" type="xs:string" use="required"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="payload">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="contentType" type="xs:string"/>
+        <xs:attribute name="variablePrefix" type="xs:string"/>
+        <xs:attribute name="variableSuffix" type="xs:string"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="assignTo">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="type" type="xs:string"/>
+        <xs:attribute name="transport" type="xs:string"/>
+        <xs:attribute name="createNew" type="xs:string"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="stepDefinitionBean" abstract="true">
+    <xs:complexContent>
+      <xs:extension base="leafBean">
+        <xs:sequence>
+          <xs:element name="DisplayName" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+        <xs:attribute name="name" type="xs:string" use="required"/>
+        <xs:attribute name="async" type="xs:string"/>
+        <xs:attribute name="continueOnError" type="xs:string"/>
+        <xs:attribute name="enabled" type="xs:string"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="leafBean" abstract="true"/>
+</xs:schema>

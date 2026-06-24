@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<FlowCallout name="FC-1">
+  <DisplayName>FC-1</DisplayName>
+  <Parameters>
+    <Parameter name="key">value</Parameter>
+  </Parameters>
+  <SharedFlowBundle>my-shared-flow</SharedFlowBundle>
+</FlowCallout>

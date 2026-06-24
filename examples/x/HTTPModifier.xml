@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<HTTPModifier name="HTTP-Modifier-1">
+  <DisplayName>HTTP-Modifier-1</DisplayName>
+  <Set>
+    <Headers>
+      <Header name="X-RateLimit-Remaining">{ratelimit.Quota-1.available.count}</Header>
+    </Headers>
+  </Set>
+  <AssignTo>response</AssignTo>
+</HTTPModifier>

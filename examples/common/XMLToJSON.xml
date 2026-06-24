@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<XMLToJSON name="X2J-1">
+  <DisplayName>X2J-1</DisplayName>
+  <OutputVariable>response</OutputVariable>
+  <Source>request</Source>
+</XMLToJSON>

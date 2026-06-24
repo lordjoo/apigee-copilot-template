@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PublishMessage name="Publish-Message-1">
+  <DisplayName>Publish-Message-1</DisplayName>
+  <Source>{request.content}</Source>
+  <Attributes>
+    <Attribute name="source">apigee</Attribute>
+  </Attributes>
+  <CloudPubSub>
+    <Topic>projects/my-project/topics/my-topic</Topic>
+  </CloudPubSub>
+  <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+</PublishMessage>

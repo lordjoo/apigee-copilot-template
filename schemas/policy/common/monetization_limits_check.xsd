@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  MonetizationLimitsCheck policy. Available in both Apigee X / hybrid and Apigee Edge.
+  Checks monetization limits and optionally blocks requests that exceed them.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0">
+  <xs:element name="MonetizationLimitsCheck" type="monetizationLimitsCheckBean"/>
+  <xs:element name="stepDefinitionBean" type="stepDefinitionBean"/>
+  <xs:complexType name="monetizationLimitsCheckBean">
+    <xs:complexContent>
+      <xs:extension base="stepDefinitionBean">
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+          <xs:element name="IgnoreUnresolvedVariables" type="xs:string" minOccurs="0"/>
+          <xs:element name="Variables" minOccurs="0">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="Product" type="refValueBean" minOccurs="0"/>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="FaultResponse" type="faultResponseBean" minOccurs="0"/>
+        </xs:choice>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="refValueBean">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="ref" type="xs:string"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="faultResponseBean">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="AssignVariable" type="assignVariableBean"/>
+      <xs:element name="Add" type="setBean"/>
+      <xs:element name="Copy" type="setBean"/>
+      <xs:element name="Remove" type="setBean"/>
+      <xs:element name="Set" type="setBean"/>
+    </xs:choice>
+  </xs:complexType>
+  <xs:complexType name="setBean">
+    <xs:sequence>
+      <xs:element name="Headers" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Header" type="nameValueEntry" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="Payload" type="payload" minOccurs="0"/>
+      <xs:element name="StatusCode" type="xs:string" minOccurs="0"/>
+      <xs:element name="ReasonPhrase" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="source" type="xs:string"/>
+  </xs:complexType>
+  <xs:complexType name="assignVariableBean">
+    <xs:sequence>
+      <xs:element name="Name" type="xs:string" minOccurs="0"/>
+      <xs:element name="Value" type="xs:string" minOccurs="0"/>
+      <xs:element name="Ref" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="nameValueEntry">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="name" type="xs:string" use="required"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="payload">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="contentType" type="xs:string"/>
+        <xs:attribute name="variablePrefix" type="xs:string"/>
+        <xs:attribute name="variableSuffix" type="xs:string"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="stepDefinitionBean" abstract="true">
+    <xs:complexContent>
+      <xs:extension base="leafBean">
+        <xs:sequence>
+          <xs:element name="DisplayName" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+        <xs:attribute name="name" type="xs:string" use="required"/>
+        <xs:attribute name="async" type="xs:string"/>
+        <xs:attribute name="continueOnError" type="xs:string"/>
+        <xs:attribute name="enabled" type="xs:string"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="leafBean" abstract="true"/>
+</xs:schema>

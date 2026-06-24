@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ServiceCallout name="SC-1">
+  <DisplayName>SC-1</DisplayName>
+  <Request>
+    <Set>
+      <Verb>GET</Verb>
+    </Set>
+    <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+  </Request>
+  <Response>calloutResponse</Response>
+  <HTTPTargetConnection>
+    <URL>https://example.com/data</URL>
+  </HTTPTargetConnection>
+  <Timeout>30000</Timeout>
+</ServiceCallout>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<InvalidateCache name="IC-1">
+  <DisplayName>IC-1</DisplayName>
+  <CacheKey>
+    <KeyFragment ref="request.queryparam.id"/>
+  </CacheKey>
+  <PurgeChildEntries>true</PurgeChildEntries>
+</InvalidateCache>

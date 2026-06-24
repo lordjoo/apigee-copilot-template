@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<LLMTokenQuota name="LLM-Token-Quota-1" type="rollingwindow">
+  <DisplayName>LLM-Token-Quota-1</DisplayName>
+  <Allow count="10000" countRef="verifyapikey.apiproduct.llmQuota.limit"/>
+  <Interval ref="verifyapikey.apiproduct.llmQuota.interval">1</Interval>
+  <TimeUnit ref="verifyapikey.apiproduct.llmQuota.timeunit">hour</TimeUnit>
+  <Distributed>true</Distributed>
+  <Synchronous>true</Synchronous>
+  <LLMTokenUsageSource>{jsonPath('$.usageMetadata.totalTokenCount',response.content,true)}</LLMTokenUsageSource>
+  <LLMModelSource>{jsonPath('$.model',response.content,true)}</LLMModelSource>
+</LLMTokenQuota>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<AssignMessage name="AM-SetSharePointPath">
+  <DisplayName>AM-SetSharePointPath</DisplayName>
+  <Set>
+    <Headers>
+      <Header name="Content-Type">application/xml</Header>
+      <Header name="Accept">application/json</Header>
+      <Header name="X-Correlation-Id">{messageid}</Header>
+    </Headers>
+    <Verb>POST</Verb>
+    <Path>/forms/{submit.form_id}</Path>
+  </Set>
+  <IgnoreUnresolvedVariables>false</IgnoreUnresolvedVariables>
+  <AssignTo createNew="false" type="request"/>
+</AssignMessage>

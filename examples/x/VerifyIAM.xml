@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<VerifyIAM name="Verify-IAM-1">
+  <DisplayName>Verify-IAM-1</DisplayName>
+  <CredentialSource>request.header.authorization</CredentialSource>
+</VerifyIAM>

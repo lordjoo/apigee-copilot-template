@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ProxyEndpoint name="default">
+  <Description>Routes token generation locally and innovation submissions to SharePoint.</Description>
+  <PreFlow name="PreFlow">
+    <Request/>
+    <Response/>
+  </PreFlow>
+  <Flows>
+    <Flow name="token">
+      <Description>Generate OAuth 2.0 client credentials access token.</Description>
+      <Request>
+        <Step><Name>OA-GenerateAccessToken</Name></Step>
+      </Request>
+      <Response/>
+      <Condition>(proxy.pathsuffix MatchesPath "/token") and (request.verb = "POST")</Condition>
+    </Flow>
+    <Flow name="submit">
+      <Description>Validate, transform, and submit innovation JSON to SharePoint.</Description>
+      <Request>
+        <Step><Name>OA-VerifyAccessToken</Name></Step>
+        <Step><Name>JTP-SubmitRequest</Name></Step>
+        <Step><Name>KVM-GetFormId</Name></Step>
+        <Step><Name>JS-PrepareSubmitRequest</Name></Step>
+        <Step>
+          <Name>RF-ValidationFailed</Name>
+          <Condition>submit.validation.failed = true</Condition>
+        </Step>
+        <Step><Name>J2X-SubmitRequest</Name></Step>
+      </Request>
+      <Response>
+        <Step><Name>JS-FormatSubmitResponse</Name></Step>
+      </Response>
+      <Condition>(proxy.pathsuffix MatchesPath "/submit") and (request.verb = "POST")</Condition>
+    </Flow>
+    <Flow name="unsupportedOperation">
+      <Description>Reject all unsupported paths and methods with a structured response.</Description>
+      <Request>
+        <Step><Name>RF-UnsupportedOperation</Name></Step>
+      </Request>
+      <Response/>
+    </Flow>
+  </Flows>
+  <PostFlow name="PostFlow">
+    <Request/>
+    <Response/>
+  </PostFlow>
+  <HTTPProxyConnection>
+    <BasePath>/giza/submit-innovation</BasePath>
+  </HTTPProxyConnection>
+  <DefaultFaultRule name="defaultFaultRule">
+    <AlwaysEnforce>true</AlwaysEnforce>
+    <Step><Name>JS-SetFaultResponse</Name></Step>
+  </DefaultFaultRule>
+  <RouteRule name="submit-to-sharepoint">
+    <Condition>(proxy.pathsuffix MatchesPath "/submit") and (request.verb = "POST")</Condition>
+    <TargetEndpoint>sharepoint</TargetEndpoint>
+  </RouteRule>
+  <RouteRule name="local-token">
+    <Condition>(proxy.pathsuffix MatchesPath "/token") and (request.verb = "POST")</Condition>
+  </RouteRule>
+  <RouteRule name="no-route"/>
+</ProxyEndpoint>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<XSL name="XSL-1">
+  <DisplayName>XSL-1</DisplayName>
+  <ResourceURL>xsl://transform.xsl</ResourceURL>
+  <Source>request</Source>
+</XSL>

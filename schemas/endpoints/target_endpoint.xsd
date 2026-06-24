@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  TargetEndpoint (apiproxy/targets/<name>.xml). Available in Apigee X / hybrid and Edge.
+  Connection elements modelled explicitly + loosely so HTTPTargetConnection /
+  LocalTargetConnection / ScriptTarget all validate. Apigee X adds <Authentication>
+  (GoogleIDToken / GoogleAccessToken) on the target connection; ScriptTarget is Edge.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0">
+  <xs:element name="TargetEndpoint" type="targetEndpointBean"/>
+  <xs:complexType name="targetEndpointBean">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="Description" type="xs:string"/>
+      <xs:element name="PreFlow" type="flow"/>
+      <xs:element name="PostFlow" type="flow"/>
+      <xs:element name="Flows" type="flows"/>
+      <xs:element name="FaultRules" type="faultRules"/>
+      <xs:element name="DefaultFaultRule" type="defaultFaultRule"/>
+      <xs:element name="HTTPTargetConnection" type="connection"/>
+      <xs:element name="LocalTargetConnection" type="connection"/>
+      <xs:element name="ScriptTarget" type="connection"/>
+      <xs:element name="Properties" type="properties"/>
+      <xs:any namespace="##other" processContents="lax"/>
+    </xs:choice>
+    <xs:attribute name="name" type="xs:string"/>
+  </xs:complexType>
+  <!-- Target connection: loose so URL/LoadBalancer/SSLInfo/Path/Authentication/Properties
+       (and X Google auth) all validate without exhaustively modelling each. -->
+  <xs:complexType name="connection">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="URL" type="xs:string"/>
+      <xs:element name="Path" type="xs:string"/>
+      <xs:element name="Properties" type="properties"/>
+      <xs:element name="Authentication" type="anyContent"/>
+      <xs:element name="LoadBalancer" type="anyContent"/>
+      <xs:element name="SSLInfo" type="anyContent"/>
+      <xs:element name="HealthMonitor" type="anyContent"/>
+      <xs:element name="APIProxy" type="xs:string"/>
+      <xs:element name="ProxyEndpoint" type="xs:string"/>
+      <xs:element name="ResourceURL" type="xs:string"/>
+      <xs:any namespace="##other" processContents="lax"/>
+    </xs:choice>
+    <xs:anyAttribute processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="anyContent" mixed="true">
+    <xs:sequence>
+      <xs:any namespace="##any" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:anyAttribute processContents="lax"/>
+  </xs:complexType>
+  <xs:complexType name="flow">
+    <xs:sequence>
+      <xs:element name="Description" type="xs:string" minOccurs="0"/>
+      <xs:element name="Request" type="flowPhase" minOccurs="0"/>
+      <xs:element name="Response" type="flowPhase" minOccurs="0"/>
+      <xs:element name="Condition" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="name" type="xs:string"/>
+  </xs:complexType>
+  <xs:complexType name="flows">
+    <xs:sequence>
+      <xs:element name="Flow" type="flow" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="flowPhase">
+    <xs:sequence>
+      <xs:element name="Step" type="step" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="step">
+    <xs:sequence>
+      <xs:element name="Name" type="xs:string"/>
+      <xs:element name="Condition" type="xs:string" minOccurs="0"/>
+      <xs:element name="FaultRules" type="faultRules" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="faultRules">
+    <xs:sequence>
+      <xs:element name="FaultRule" type="faultRule" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="faultRule">
+    <xs:sequence>
+      <xs:element name="Condition" type="xs:string" minOccurs="0"/>
+      <xs:element name="Step" type="step" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="name" type="xs:string"/>
+  </xs:complexType>
+  <xs:complexType name="defaultFaultRule">
+    <xs:sequence>
+      <xs:element name="Condition" type="xs:string" minOccurs="0"/>
+      <xs:element name="AlwaysEnforce" type="xs:boolean" minOccurs="0"/>
+      <xs:element name="Step" type="step" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="name" type="xs:string"/>
+  </xs:complexType>
+  <xs:complexType name="properties">
+    <xs:sequence>
+      <xs:element name="Property" type="property" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="property">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="name" type="xs:string"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+</xs:schema>

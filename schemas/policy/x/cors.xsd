@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  CORS policy. Apigee X / hybrid only.
+  (Apigee Edge implements CORS via the AssignMessage policy, not a dedicated CORS policy.)
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0">
+  <xs:element name="CORS" type="corsBean"/>
+  <xs:element name="stepDefinitionBean" type="stepDefinitionBean"/>
+  <xs:complexType name="corsBean">
+    <xs:complexContent>
+      <xs:extension base="stepDefinitionBean">
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+          <xs:element name="AllowOrigins" type="xs:string" minOccurs="0"/>
+          <xs:element name="AllowMethods" type="xs:string" minOccurs="0"/>
+          <xs:element name="AllowHeaders" type="xs:string" minOccurs="0"/>
+          <xs:element name="ExposeHeaders" type="xs:string" minOccurs="0"/>
+          <xs:element name="MaxAge" type="xs:string" minOccurs="0"/>
+          <xs:element name="AllowCredentials" type="xs:string" minOccurs="0"/>
+          <xs:element name="GeneratePreflightResponse" type="xs:string" minOccurs="0"/>
+          <xs:element name="IgnoreUnresolvedVariables" type="xs:string" minOccurs="0"/>
+        </xs:choice>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="stepDefinitionBean" abstract="true">
+    <xs:complexContent>
+      <xs:extension base="leafBean">
+        <xs:sequence>
+          <xs:element name="DisplayName" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+        <xs:attribute name="name" type="xs:string" use="required"/>
+        <xs:attribute name="async" type="xs:string"/>
+        <xs:attribute name="continueOnError" type="xs:string"/>
+        <xs:attribute name="enabled" type="xs:string"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="leafBean" abstract="true"/>
+</xs:schema>

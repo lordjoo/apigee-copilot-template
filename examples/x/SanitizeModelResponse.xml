@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<SanitizeModelResponse name="Sanitize-Model-Response-1">
+  <DisplayName>Sanitize-Model-Response-1</DisplayName>
+  <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+  <ModelArmor>
+    <TemplateName>projects/my-project/locations/us-central1/templates/my-template</TemplateName>
+  </ModelArmor>
+  <ModelResponseSource>{jsonPath('$.candidates[-1].content.parts[-1].text',response.content,true)}</ModelResponseSource>
+</SanitizeModelResponse>

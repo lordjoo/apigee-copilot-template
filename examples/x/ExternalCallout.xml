@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ExternalCallout name="External-Callout-1">
+  <DisplayName>External-Callout-1</DisplayName>
+  <GrpcConnection>
+    <Server name="my-grpc-server"/>
+    <Authentication>
+      <GoogleIDToken>
+        <Audience useTargetUrl="true"/>
+      </GoogleIDToken>
+    </Authentication>
+  </GrpcConnection>
+  <TimeoutMs>5000</TimeoutMs>
+  <Configurations>
+    <Property name="with.request.content">true</Property>
+    <Property name="with.response.content">true</Property>
+    <FlowVariable>example.flow.variable</FlowVariable>
+  </Configurations>
+</ExternalCallout>

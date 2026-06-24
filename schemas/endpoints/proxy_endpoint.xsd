@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  ProxyEndpoint (apiproxy/proxies/<name>.xml). Available in Apigee X / hybrid and Edge.
+  Authoring-focused, self-contained, order-tolerant. Corrects the configuration-schema
+  flaw where the connection element was a required namespace="##other" wildcard (which made
+  a real ProxyEndpoint, whose HTTPProxyConnection is in no namespace, fail validation).
+  Edge-only: <HTTPProxyConnection><VirtualHost>. X uses BasePath / environment groups.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0">
+  <xs:element name="ProxyEndpoint" type="proxyEndpointBean"/>
+  <xs:complexType name="proxyEndpointBean">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="Description" type="xs:string"/>
+      <xs:element name="PreFlow" type="flow"/>
+      <xs:element name="PostFlow" type="flow"/>
+      <xs:element name="PostClientFlow" type="flow"/>
+      <xs:element name="Flows" type="flows"/>
+      <xs:element name="HTTPProxyConnection" type="httpProxyConnection"/>
+      <xs:element name="RouteRule" type="routeRule"/>
+      <xs:element name="FaultRules" type="faultRules"/>
+      <xs:element name="DefaultFaultRule" type="defaultFaultRule"/>
+      <xs:any namespace="##other" processContents="lax"/>
+    </xs:choice>
+    <xs:attribute name="name" type="xs:string"/>
+  </xs:complexType>
+  <xs:complexType name="flow">
+    <xs:sequence>
+      <xs:element name="Description" type="xs:string" minOccurs="0"/>
+      <xs:element name="Request" type="flowPhase" minOccurs="0"/>
+      <xs:element name="Response" type="flowPhase" minOccurs="0"/>
+      <xs:element name="Condition" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="name" type="xs:string"/>
+  </xs:complexType>
+  <xs:complexType name="flows">
+    <xs:sequence>
+      <xs:element name="Flow" type="flow" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="flowPhase">
+    <xs:sequence>
+      <xs:element name="Step" type="step" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="step">
+    <xs:sequence>
+      <xs:element name="Name" type="xs:string"/>
+      <xs:element name="Condition" type="xs:string" minOccurs="0"/>
+      <xs:element name="FaultRules" type="faultRules" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="faultRules">
+    <xs:sequence>
+      <xs:element name="FaultRule" type="faultRule" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="faultRule">
+    <xs:sequence>
+      <xs:element name="Condition" type="xs:string" minOccurs="0"/>
+      <xs:element name="Step" type="step" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="name" type="xs:string"/>
+  </xs:complexType>
+  <xs:complexType name="defaultFaultRule">
+    <xs:sequence>
+      <xs:element name="Condition" type="xs:string" minOccurs="0"/>
+      <xs:element name="AlwaysEnforce" type="xs:boolean" minOccurs="0"/>
+      <xs:element name="Step" type="step" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="name" type="xs:string"/>
+  </xs:complexType>
+  <xs:complexType name="routeRule">
+    <xs:sequence>
+      <xs:element name="Condition" type="xs:string" minOccurs="0"/>
+      <xs:element name="TargetEndpoint" type="xs:string" minOccurs="0"/>
+      <xs:element name="URL" type="xs:string" minOccurs="0"/>
+      <xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="name" type="xs:string"/>
+  </xs:complexType>
+  <xs:complexType name="httpProxyConnection">
+    <xs:sequence>
+      <xs:element name="BasePath" type="xs:string" minOccurs="0"/>
+      <xs:element name="Properties" type="properties" minOccurs="0"/>
+      <xs:element name="VirtualHost" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="properties">
+    <xs:sequence>
+      <xs:element name="Property" type="property" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="property">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="name" type="xs:string"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+</xs:schema>

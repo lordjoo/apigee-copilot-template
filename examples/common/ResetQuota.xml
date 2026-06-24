@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ResetQuota name="RQ-1">
+  <DisplayName>RQ-1</DisplayName>
+  <Quota name="Quota-1">
+    <Identifier name="_default">
+      <Allow>100</Allow>
+    </Identifier>
+  </Quota>
+</ResetQuota>

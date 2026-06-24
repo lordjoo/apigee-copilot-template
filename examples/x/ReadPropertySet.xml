@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ReadPropertySet name="Read-Property-Set-1">
+  <DisplayName>Read-Property-Set-1</DisplayName>
+  <Read>
+    <Name ref="environment.name">my-props</Name>
+    <Key ref="request.headers.api-version">target</Key>
+    <AssignTo>target_url</AssignTo>
+    <DefaultValue>https://example.com/get</DefaultValue>
+  </Read>
+  <IgnoreUnresolvedVariables>false</IgnoreUnresolvedVariables>
+</ReadPropertySet>

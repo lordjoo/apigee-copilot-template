@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<TraceCapture name="Trace-Capture-1">
+  <DisplayName>Trace-Capture-1</DisplayName>
+  <Variables>
+    <Variable name="user-tier" ref="verifyapikey.apiproduct.tier">unknown</Variable>
+  </Variables>
+  <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+  <ThrowExceptionOnLimit>false</ThrowExceptionOnLimit>
+</TraceCapture>

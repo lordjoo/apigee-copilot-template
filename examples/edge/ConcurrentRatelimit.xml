@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ConcurrentRatelimit name="CRL-1">
+  <DisplayName>CRL-1</DisplayName>
+  <AllowConnections count="201" ttl="10"/>
+  <Distributed>true</Distributed>
+  <TargetIdentifier name="default"/>
+  <StrictOnTtl>false</StrictOnTtl>
+  <Synchronous>true</Synchronous>
+</ConcurrentRatelimit>

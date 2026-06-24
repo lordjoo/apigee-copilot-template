@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<AssignMessage name="AM-SetVariables">
+  <DisplayName>AM-SetVariables</DisplayName>
+  <AssignVariable>
+    <Name>my.var</Name>
+    <Value>hello</Value>
+  </AssignVariable>
+  <Set>
+    <Headers>
+      <Header name="X-Custom">value</Header>
+    </Headers>
+  </Set>
+  <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+  <AssignTo createNew="false" type="request"/>
+</AssignMessage>

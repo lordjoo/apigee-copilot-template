@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<SetDialogflowResponse name="Set-Dialogflow-Response-1">
+  <DisplayName>Set-Dialogflow-Response-1</DisplayName>
+  <Source>response</Source>
+  <DialogflowVersion>V3</DialogflowVersion>
+</SetDialogflowResponse>
